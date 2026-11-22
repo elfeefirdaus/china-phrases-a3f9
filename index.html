@@ -305,6 +305,15 @@ input,textarea,select,.search input{font-size:16px}
 .halal-btn .halal-tx b{display:block;font-size:17px;letter-spacing:.4px}
 .halal-btn .halal-tx small{display:block;font-size:12.5px;opacity:.85;margin-top:2px}
 .halal-btn .halal-go{font-size:26px;line-height:1;opacity:.85}
+.hotel-card{margin:2px 0 12px;padding:14px 16px}
+.hotel-card .hotel-h{font-size:17px;font-weight:700;margin-bottom:4px}
+.hotel-row{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(128,128,128,.25);padding:12px 0 10px;cursor:pointer;color:inherit}
+.hotel-lb{display:block;font-size:12.5px;opacity:.7;margin-bottom:4px}
+.hotel-zh{display:block;font-size:24px;font-weight:700;line-height:1.3}
+.hotel-py{display:block;font-size:13px;opacity:.75;margin-top:3px}
+.hotel-en{display:block;font-size:13px;opacity:.75}
+.hotel-acts{display:flex;gap:8px;margin-top:6px}
+.hotel-acts .btn{flex:1}
 .rb{width:54px;height:54px;border-radius:50%;background:rgba(128,128,128,.22);color:inherit;display:grid;place-items:center;flex:none}
 .rb.on{background:var(--hi-bg,var(--acc));color:var(--hi-ink,var(--acc-ink))}
 .rb.on svg{fill:currentColor}
@@ -896,7 +905,7 @@ function extraCards(sc){
  if(sc.id==='tea')return '<div class="card"><div class="small t2"><b>Scan to order</b> <span class="zh">扫码点单</span>: many shops have a QR code on the counter. Scan it with WeChat or Alipay and choose the same options there, or show this card at the counter.</div></div>';
  return ''}
 function buildTab(){var sc=scen(),t=tpl(sc),r=out(t);
- var h='<div class="h1">Say it in <span class="hl">Chinese</span></div>'; h+='<button class="halal-btn" data-act="halal" aria-label="Show the word for halal"><span class="halal-zh zh">清真</span><span class="halal-tx"><b>HALAL</b><small>Tap to show it big, full screen</small></span><span class="halal-go">›</span></button>';
+ var h='<div class="h1">Say it in <span class="hl">Chinese</span></div>'; h+='<button class="halal-btn" data-act="halal" aria-label="Show the word for halal"><span class="halal-zh zh">清真</span><span class="halal-tx"><b>HALAL</b><small>Tap to show it big, full screen</small></span><span class="halal-go">›</span></button>'; h+='<div class="card hotel-card"><div class="hotel-h">My hotel <span class="zh">我的酒店</span></div><button class="hotel-row" data-act="hotel-name" aria-label="Show hotel name full screen"><span class="hotel-lb">Hotel name · 酒店名称</span><span class="hotel-zh zh">上海徐家汇中心安达仕酒店</span><span class="hotel-py">Shànghǎi Xújiāhuì Zhōngxīn Āndáshì Jiǔdiàn</span><span class="hotel-en">Andaz Xujiahui Centre Shanghai</span></button><button class="hotel-row" data-act="hotel-addr" aria-label="Show hotel address full screen"><span class="hotel-lb">Hotel address · 酒店地址</span><span class="hotel-zh zh">上海徐汇区虹桥路283号</span><span class="hotel-py">Shànghǎi Xúhuì Qū Hóngqiáo Lù 283 Hào</span><span class="hotel-en">283 Hongqiao Road, Xuhui District, Shanghai</span></button><div class="hotel-acts"><button class="btn" data-act="copy-hotel-name">Copy name</button><button class="btn" data-act="copy-hotel-addr">Copy address</button></div><div class="tiny" style="margin-top:10px">Tap a row to show it big for your DiDi driver · Copy pastes it into DiDi or chat</div></div>';
  h+='<div class="chips" id="scen">'+CP.SCEN.map(function(s){return '<button class="chip'+(s.id===sc.id?' on':'')+'" data-scen="'+s.id+'"><span class="ic">'+I(s.ic)+'</span>'+esc(s.en)+'</button>'}).join('')+'</div>';
  h+='<div class="sec"><h2>'+esc(sc.en)+' <span class="zh t2" style="font-weight:500;font-size:15px">'+esc(sc.zh)+'</span></h2><span class="tiny">Tap to compose</span></div>';
  if(sc.tpl.length>1)h+='<div class="chips tpls">'+sc.tpl.map(function(x){return '<button class="chip sm'+(x.id===t.id?' on':'')+'" data-tpl="'+x.id+'">'+esc(x.en)+'</button>'}).join('')+'</div>';
@@ -1017,6 +1026,10 @@ document.addEventListener('click',function(e){
  if(d.clear){var s2=sel(T),st2=T.steps.filter(function(x){return x.k===d.clear})[0];view.free[T.id][d.clear]='';
   if(st2.multi)s2[st2.k]=(s2[st2.k]||[]).filter(function(z){return z!==CP.FREE});else if(s2[st2.k]===CP.FREE)s2[st2.k]=CP.defaults(T)[st2.k];refreshBuild(true);return}
  if(d.act==='halal'){full({zh:'清真',py:'qīngzhēn',en:'Halal',fs:100});return}
+ if(d.act==='hotel-name'){full({zh:'上海徐家汇中心安达仕酒店',py:'Shànghǎi Xújiāhuì Zhōngxīn Āndáshì Jiǔdiàn',en:'Andaz Xujiahui Centre Shanghai'});return}
+ if(d.act==='hotel-addr'){full({zh:'上海徐汇区虹桥路283号',py:'Shànghǎi Xúhuì Qū Hóngqiáo Lù 283 Hào',en:'283 Hongqiao Road, Xuhui District, Shanghai'});return}
+ if(d.act==='copy-hotel-name'){copy('上海徐家汇中心安达仕酒店');return}
+ if(d.act==='copy-hotel-addr'){copy('上海徐汇区虹桥路283号');return}
  if(d.act==='full'){full(out(T));return}
  if(d.act==='say'){speak(out(T).zh);return}
  if(d.act==='copy'){copy(out(T).zh);return}
