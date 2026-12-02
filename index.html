@@ -627,7 +627,9 @@ var SCEN=[
   {k:"s",l:"Symptoms (tap any)",multi:true,def:["头疼"],opts:[o("头疼","tóuténg","headache",{sz:"我头疼",sp:"wǒ tóuténg",se:"I have a headache"}),o("发烧","fāshāo","fever",{sz:"我发烧了",sp:"wǒ fāshāo le",se:"I have a fever"}),o("咳嗽","késou","cough",{sz:"我咳嗽",sp:"wǒ késou",se:"I have a cough"}),
    o("喉咙疼","hóulóng téng","sore throat",{sz:"我喉咙疼",sp:"wǒ hóulóng téng",se:"I have a sore throat"}),o("流鼻涕","liú bítì","runny nose",{sz:"我流鼻涕",sp:"wǒ liú bítì",se:"I have a runny nose"}),o("拉肚子","lā dùzi","diarrhoea",{sz:"我拉肚子了",sp:"wǒ lā dùzi le",se:"I have diarrhoea"}),
    o("胃疼","wèi téng","stomach ache",{sz:"我胃疼",sp:"wǒ wèi téng",se:"I have a stomach ache"}),o("恶心","ěxin","nausea",{sz:"我觉得恶心",sp:"wǒ juéde ěxin",se:"I feel sick"}),o("晕车","yùnchē","motion sickness",{sz:"我晕车",sp:"wǒ yùnchē",se:"I get motion sickness"}),
-   o("皮肤过敏","pífū guòmǐn","skin rash",{sz:"我皮肤过敏了",sp:"wǒ pífū guòmǐn le",se:"I have a skin rash"}),o("牙疼","yá téng","toothache",{sz:"我牙疼",sp:"wǒ yá téng",se:"I have a toothache"})]},
+   o("皮肤过敏","pífū guòmǐn","skin rash",{sz:"我皮肤过敏了",sp:"wǒ pífū guòmǐn le",se:"I have a skin rash"}),o("牙疼","yá téng","toothache",{sz:"我牙疼",sp:"wǒ yá téng",se:"I have a toothache"}),
+   o("额头和鼻子压迫感","étóu hé bízi yāpò gǎn","pressure in forehead & nose",{sz:"我的额头和鼻子部位有压迫感",sp:"wǒ de étóu hé bízi bùwèi yǒu yāpò gǎn",se:"I have pressure in my forehead and nose area"}),o("鼻窦炎","bídòu yán","sinusitis",{sz:"我有鼻窦炎",sp:"wǒ yǒu bídòu yán",se:"I have sinusitis"}),
+   o("虚弱","xūruò","feeling weak",{sz:"我感觉很虚弱",sp:"wǒ gǎnjué hěn xūruò",se:"I feel very weak"}),o("没有胃口","méiyǒu wèikǒu","no appetite",{sz:"我没有胃口",sp:"wǒ méiyǒu wèikǒu",se:"I have no appetite"})]},
   {k:"d",l:"For how long (optional)",opt:true,opts:[o("一天","yì tiān","a day"),o("两天","liǎng tiān","two days"),o("三天","sān tiān","three days"),o("一个星期","yí gè xīngqī","a week")]},
   {k:"a",l:"Ask (optional)",opt:true,def:"有什么药可以吃吗？",opts:[o("有什么药可以吃吗？","yǒu shénme yào kěyǐ chī ma?","Is there any medicine I can take?"),o("我需要看医生吗？","wǒ xūyào kàn yīshēng ma?","Do I need to see a doctor?"),o("附近有医院吗？","fùjìn yǒu yīyuàn ma?","Is there a hospital nearby?")]}],
   f:function(s){var a=s.s,zh,py,en;
@@ -645,7 +647,8 @@ var SCEN=[
    return R(zh,py,en)},min:{a:1}},
  {id:"hl_med",en:"Buy medicine",steps:[
   {k:"m",l:"Medicine",def:"感冒药",opts:[o("退烧药","tuìshāoyào","fever medicine",{pill:true}),o("止疼药","zhǐténgyào","painkillers",{pill:true}),o("布洛芬","bùluòfēn","ibuprofen",{pill:true}),o("感冒药","gǎnmàoyào","cold medicine",{pill:true}),o("止泻药","zhǐxièyào","anti-diarrhoea medicine",{pill:true}),
-   o("晕车药","yùnchēyào","motion-sickness tablets",{pill:true}),o("喉片","hóupiàn","throat lozenges"),o("创可贴","chuàngkětiē","plasters"),o("眼药水","yǎnyàoshuǐ","eye drops"),o("口罩","kǒuzhào","face masks")],free:{ph:"Or type a medicine",mk:free}},
+   o("晕车药","yùnchēyào","motion-sickness tablets",{pill:true}),o("喉片","hóupiàn","throat lozenges"),o("创可贴","chuàngkětiē","plasters"),o("眼药水","yǎnyàoshuǐ","eye drops"),o("口罩","kǒuzhào","face masks"),
+   o("鼻窦炎药","bídòu yán yào","sinusitis medicine",{pill:true}),o("通鼻喷雾","tōng bí pēnwù","nasal spray")],free:{ph:"Or type a medicine",mk:free}},
   {k:"q",l:"Ask (optional)",opt:true,when:function(s){return s.m&&s.m.pill},opts:[o("一天吃几次？","yì tiān chī jǐ cì?","How many times a day do I take it?"),o("一次吃几片？","yí cì chī jǐ piàn?","How many tablets each time?"),o("饭前吃还是饭后吃？","fàn qián chī háishi fàn hòu chī?","Before or after meals?")]}],
   f:function(s){var zh="请问有"+s.m.z+"吗？",py="qǐngwèn yǒu "+s.m.p+" ma?",en="Excuse me, do you have "+s.m.e+"?";if(s.q){zh+=s.q.z;py+=" "+s.q.p;en+=" "+s.q.e}return R(zh,py,en)}}
 ]},
